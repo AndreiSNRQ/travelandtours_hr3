@@ -1,0 +1,23 @@
+# Force correct MIME types for JS, CSS, etc.
+AddType application/javascript .js
+AddType application/javascript .mjs
+AddType text/css .css
+AddType application/json .json
+AddType font/woff2 .woff2
+AddType font/woff .woff
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # If the request is already for /public, do nothing
+    RewriteCond %{REQUEST_URI} !^/frontend/dist/
+
+    # If the requested file or folder exists, serve it
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    RewriteRule ^(.*)$ /frontend/dist/$1 [L]
+
+    RewriteRule ^(/)?$ frontend/dist/index.html [L]
+</IfModule>
